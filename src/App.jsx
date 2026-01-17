@@ -1,0 +1,283 @@
+import { useState, useEffect } from 'react';
+import { useAuth } from './context/AuthContext';
+import { habitAPI } from './services/api';
+import './App.css';
+import HabitList from './components/HabitList';
+import Header from './components/Header';
+import DateSelector from './components/DateSelector';
+import AddHabitModal from './components/AddHabitModal';
+import WeeklyView from './components/WeeklyView';
+import Charts from './components/Charts';
+import Notes from './components/Notes';
+import ConfirmModal from './components/ConfirmModal';
+
+function App() {
+  const [habits, setHabits] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showWeeklyModal, setShowWeeklyModal] = useState(false);
+  const [showChartsModal, setShowChartsModal] = useState(false);
+  const [showNotesModal, setShowNotesModal] = useState(false);
+  const [confirmModal, setConfirmModal] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const { user, logout } = useAuth();
+
+  // Load habits from backend when selected date changes
+  useEffect(() => {
+    loadHabits();
+  }, [selectedDate]);
+
+  const loadHabits = async () => {
+    try {
+      const dateKey = getDateKey(selectedDate);
+      const response = await habitAPI.getAll(dateKey);
+      const fetchedHabits = response.data.data.map(habit => ({
+        ...habit,
+        id: habit._id,
+        completions: habit.completions instanceof Map ?
+          Object.fromEntries(habit.completions) : habit.completions
+      }));
+      setHabits(fetchedHabits);
+    } catch (error) {
+      console.error('Error loading habits:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getDateKey = (date) => {
+    return date.toISOString().split('T')[0];
+  };
+
+  const toggleHabit = async (habitId) => {
+    const dateKey = getDateKey(selectedDate);
+
+    // Check if trying to mark future date
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const selected = new Date(selectedDate);
+    selected.setHours(0, 0, 0, 0);
+
+    if (selected > today) {
+      setConfirmModal({
+        title: 'Future Date',
+        message: 'Cannot mark habits for future dates. Please select today or a past date.',
+        onConfirm: () => setConfirmModal(null),
+        confirmText: 'OK',
+        showCancel: false
+      });
+      return;
+    }
+
+    // Optimistic update
+    setHabits(habits.map(habit => {
+      if (habit.id === habitId) {
+        const newCompletions = { ...habit.completions };
+        newCompletions[dateKey] = !newCompletions[dateKey];
+        return { ...habit, completions: newCompletions };
+      }
+      return habit;
+    }));
+
+    try {
+      await habitAPI.toggle(habitId, dateKey);
+    } catch (error) {
+      console.error('Error toggling habit:', error);
+      setConfirmModal({
+        title: 'Error',
+        message: error.response?.data?.message || 'Error toggling habit. Please try again.',
+        onConfirm: () => {
+          setConfirmModal(null);
+          loadHabits();
+        },
+        confirmText: 'OK',
+        showCancel: false
+      });
+    }
+  };
+
+  const addHabit = async (habitData) => {
+    try {
+      // Add current selected date as startDate
+      const dataWithStartDate = {
+        ...habitData,
+        startDate: selectedDate.toISOString().split('T')[0]
+      };
+
+      const response = await habitAPI.create(dataWithStartDate);
+      const newHabit = {
+        ...response.data.data,
+        id: response.data.data._id,
+        completions: {}
+      };
+      setHabits([...habits, newHabit]);
+      setShowAddModal(false);
+    } catch (error) {
+      console.error('Error adding habit:', error);
+    }
+  };
+
+  const handleDeleteHabit = (habitId) => {
+    const habit = habits.find(h => h.id === habitId);
+    setConfirmModal({
+      title: 'Delete Habit',
+      message: `Delete "${habit.name}"? It will still appear today but not from tomorrow onwards. Your history will be preserved.`,
+      onConfirm: async () => {
+        try {
+          await habitAPI.delete(habitId);
+          loadHabits();
+          setConfirmModal(null);
+        } catch (error) {
+          console.error('Error deleting habit:', error);
+          setConfirmModal({
+            title: 'Error',
+            message: 'Failed to delete habit. Please try again.',
+            onConfirm: () => setConfirmModal(null),
+            confirmText: 'OK',
+            showCancel: false
+          });
+        }
+      },
+      onCancel: () => setConfirmModal(null),
+      confirmText: 'Delete',
+      cancelText: 'Cancel'
+    });
+  };
+
+  const calculateProgress = () => {
+    const dateKey = getDateKey(selectedDate);
+    const completed = habits.filter(habit => habit.completions[dateKey]).length;
+    return habits.length > 0 ? Math.round((completed / habits.length) * 100) : 0;
+  };
+
+  const changeDate = (days) => {
+    const newDate = new Date(selectedDate);
+    newDate.setDate(newDate.getDate() + days);
+    setSelectedDate(newDate);
+  };
+
+  const goToToday = () => {
+    setSelectedDate(new Date());
+  };
+
+  if (loading) {
+    return (
+      <div className="app loading-container">
+        <div className="loader"></div>
+        <p>Loading your habits...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <div className="app-header-bar">
+        <div className="user-info">
+          <span className="user-greeting">Hi, {user?.name}!</span>
+        </div>
+        <button onClick={logout} className="logout-btn">Logout</button>
+      </div>
+
+      <Header
+        totalHabits={habits.length}
+        progress={calculateProgress()}
+      />
+
+      <DateSelector
+        selectedDate={selectedDate}
+        onPrevious={() => changeDate(-1)}
+        onNext={() => changeDate(1)}
+        onToday={goToToday}
+        onSelectDate={setSelectedDate}
+      />
+
+      <div className="progress-container">
+        <div className="progress-bar">
+          <div
+            className="progress-fill"
+            style={{ width: `${calculateProgress()}%` }}
+          />
+        </div>
+        <span className="progress-text">{calculateProgress()}%</span>
+      </div>
+
+      <HabitList
+        habits={habits}
+        selectedDate={selectedDate}
+        onToggle={toggleHabit}
+        onDelete={handleDeleteHabit}
+      />
+
+      <button
+        className="add-habit-btn"
+        onClick={() => setShowAddModal(true)}
+      >
+        + Add New Habit
+      </button>
+
+      <div className="action-buttons">
+        <button
+          className="action-btn weekly-btn"
+          onClick={() => setShowWeeklyModal(true)}
+        >
+          📅 Weekly View
+        </button>
+
+        <button
+          className="action-btn charts-btn"
+          onClick={() => setShowChartsModal(true)}
+        >
+          📊 Analytics
+        </button>
+
+        <button
+          className="action-btn notes-btn"
+          onClick={() => setShowNotesModal(true)}
+        >
+          📝 My Notes
+        </button>
+      </div>
+
+      {showAddModal && (
+        <AddHabitModal
+          onClose={() => setShowAddModal(false)}
+          onAdd={addHabit}
+        />
+      )}
+
+      {showWeeklyModal && (
+        <WeeklyView
+          habits={habits}
+          onClose={() => setShowWeeklyModal(false)}
+        />
+      )}
+
+      {showChartsModal && (
+        <Charts
+          habits={habits}
+          onClose={() => setShowChartsModal(false)}
+        />
+      )}
+
+      {showNotesModal && (
+        <Notes
+          onClose={() => setShowNotesModal(false)}
+        />
+      )}
+
+      {confirmModal && (
+        <ConfirmModal
+          title={confirmModal.title}
+          message={confirmModal.message}
+          onConfirm={confirmModal.onConfirm}
+          onCancel={confirmModal.onCancel || (() => setConfirmModal(null))}
+          confirmText={confirmModal.confirmText}
+          cancelText={confirmModal.cancelText}
+          confirmStyle={confirmModal.confirmStyle || 'danger'}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;
