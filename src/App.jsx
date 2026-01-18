@@ -10,6 +10,9 @@ import WeeklyView from './components/WeeklyView';
 import Charts from './components/Charts';
 import Notes from './components/Notes';
 import ConfirmModal from './components/ConfirmModal';
+import ProfileMenu from './components/ProfileMenu';
+import ProfileModal from './components/ProfileModal';
+import ThemeSelector from './components/ThemeSelector';
 
 function App() {
   const [habits, setHabits] = useState([]);
@@ -18,9 +21,11 @@ function App() {
   const [showWeeklyModal, setShowWeeklyModal] = useState(false);
   const [showChartsModal, setShowChartsModal] = useState(false);
   const [showNotesModal, setShowNotesModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showThemeSelector, setShowThemeSelector] = useState(false);
   const [confirmModal, setConfirmModal] = useState(null);
   const [loading, setLoading] = useState(true);
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   // Load habits from backend when selected date changes
   useEffect(() => {
@@ -119,12 +124,14 @@ function App() {
 
   const handleDeleteHabit = (habitId) => {
     const habit = habits.find(h => h.id === habitId);
+    const dateKey = getDateKey(selectedDate);
+
     setConfirmModal({
       title: 'Delete Habit',
-      message: `Delete "${habit.name}"? It will still appear today but not from tomorrow onwards. Your history will be preserved.`,
+      message: `Delete "${habit.name}"? It will be removed from today onwards but past history will be preserved.`,
       onConfirm: async () => {
         try {
-          await habitAPI.delete(habitId);
+          await habitAPI.delete(habitId, dateKey);
           loadHabits();
           setConfirmModal(null);
         } catch (error) {
@@ -160,6 +167,57 @@ function App() {
     setSelectedDate(new Date());
   };
 
+  const handleReorder = async (newHabits, dateKey) => {
+    // Ensure we have a valid dateKey - calculate it if not provided
+    const finalDateKey = dateKey || getDateKey(selectedDate);
+
+    console.log('handleReorder called - dateKey:', dateKey, 'finalDateKey:', finalDateKey);
+
+    // Check if trying to reorder past date
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const selected = new Date(selectedDate);
+    selected.setHours(0, 0, 0, 0);
+
+    if (selected < today) {
+      setConfirmModal({
+        title: 'Past Date',
+        message: 'Cannot reorder habits for past dates. The order is locked to preserve historical records.',
+        onConfirm: () => setConfirmModal(null),
+        confirmText: 'OK',
+        showCancel: false
+      });
+      return;
+    }
+
+    // Optimistically update UI
+    setHabits(newHabits);
+
+    try {
+      // Create array of { id, order } objects
+      const habitOrders = newHabits.map((habit, index) => ({
+        id: habit.id,
+        order: index
+      }));
+
+      console.log('Reordering habits:', { habitOrders, date: finalDateKey });
+      console.log('About to call API with:', habitOrders, finalDateKey);
+      const response = await habitAPI.reorder(habitOrders, finalDateKey);
+      console.log('Reorder successful, response:', response);
+    } catch (error) {
+      console.error('Error reordering habits:', error);
+      // Reload habits to restore correct order if API call fails
+      loadHabits();
+      setConfirmModal({
+        title: 'Error',
+        message: error.response?.data?.message || 'Failed to save new order. Please try again.',
+        onConfirm: () => setConfirmModal(null),
+        confirmText: 'OK',
+        showCancel: false
+      });
+    }
+  };
+
   if (loading) {
     return (
       <div className="app loading-container">
@@ -169,13 +227,27 @@ function App() {
     );
   }
 
+  const handleShowInstallPrompt = () => {
+    // Trigger the install prompt
+    if (window.resetInstallPrompt) {
+      window.resetInstallPrompt();
+    } else {
+      // Show manual instructions
+      alert('To install this app:\n\niPhone/iPad: Tap the Share button and select "Add to Home Screen"\n\nAndroid: Tap the menu (⋮) and select "Add to Home screen" or "Install app"');
+    }
+  };
+
   return (
     <div className="app">
       <div className="app-header-bar">
         <div className="user-info">
           <span className="user-greeting">Hi, {user?.name}!</span>
         </div>
-        <button onClick={logout} className="logout-btn">Logout</button>
+        <ProfileMenu
+          onShowProfile={() => setShowProfileModal(true)}
+          onShowInstallPrompt={handleShowInstallPrompt}
+          onShowThemes={() => setShowThemeSelector(true)}
+        />
       </div>
 
       <Header
@@ -206,6 +278,7 @@ function App() {
         selectedDate={selectedDate}
         onToggle={toggleHabit}
         onDelete={handleDeleteHabit}
+        onReorder={handleReorder}
       />
 
       <button
@@ -262,6 +335,18 @@ function App() {
       {showNotesModal && (
         <Notes
           onClose={() => setShowNotesModal(false)}
+        />
+      )}
+
+      {showProfileModal && (
+        <ProfileModal
+          onClose={() => setShowProfileModal(false)}
+        />
+      )}
+
+      {showThemeSelector && (
+        <ThemeSelector
+          onClose={() => setShowThemeSelector(false)}
         />
       )}
 

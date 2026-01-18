@@ -26,6 +26,7 @@ export const authAPI = {
   register: (data) => api.post('/auth/register', data),
   login: (data) => api.post('/auth/login', data),
   getMe: () => api.get('/auth/me'),
+  changePassword: (data) => api.put('/auth/change-password', data),
 };
 
 // Habit APIs
@@ -34,8 +35,9 @@ export const habitAPI = {
   create: (data) => api.post('/habits', data),
   update: (id, data) => api.put(`/habits/${id}`, data),
   toggle: (id, date) => api.put(`/habits/${id}/toggle`, { date }),
-  delete: (id) => api.delete(`/habits/${id}`),
+  delete: (id, date) => api.delete(`/habits/${id}${date ? `?date=${date}` : ''}`),
   archive: (id) => api.put(`/habits/${id}/archive`),
+  reorder: (habitOrders, date) => api.put('/habits/reorder', { habitOrders, date }),
   getStats: () => api.get('/habits/stats'),
 };
 
