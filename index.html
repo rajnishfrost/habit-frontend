@@ -2,20 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>Habit Tracker - Build Better Habits, Track Your Progress Daily</title>
+    <meta name="description" content="Free habit tracker app to help you build better routines and achieve your goals. Track daily habits, view weekly progress, and stay motivated with beautiful analytics and insights." />
+    <meta name="keywords" content="habit tracker, daily habits, habit builder, routine tracker, productivity app, goal tracking, habit analytics, personal development" />
+    <meta name="author" content="Habit Tracker" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Habit Tracker - Build Better Habits Daily" />
+    <meta property="og:description" content="Track your daily habits, view weekly progress, and achieve your goals with our free habit tracking app." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://habittracker.app" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Habit Tracker - Build Better Habits Daily" />
+    <meta name="twitter:description" content="Track your daily habits, view weekly progress, and achieve your goals." />
+    <meta name="twitter:image" content="/og-image.png" />
 
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#4ade80" />
-    <meta name="description" content="Track your daily habits and build better routines" />
     <link rel="manifest" href="/manifest.json" />
 
     <!-- iOS specific meta tags -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Habits" />
+    <meta name="apple-mobile-web-app-title" content="Habit Tracker" />
 
-    <title>Habit Tracker</title>
+    <!-- Robots -->
+    <meta name="robots" content="index, follow" />
   </head>
   <body>
     <div id="root"></div>
