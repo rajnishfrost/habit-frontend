@@ -52,6 +52,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  position: relative;
 }
 
 .note-card:hover {
@@ -65,6 +66,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .note-title {
@@ -74,32 +76,39 @@
   margin: 0;
   flex: 1;
   word-break: break-word;
+  padding-right: 4rem;
 }
 
 .note-actions {
   display: flex;
   gap: 0.5rem;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
 }
 
 .note-edit-btn,
 .note-delete-btn {
-  background: rgba(74, 222, 128, 0.1);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
+  background: transparent;
+  border: none;
+  padding: 0.3rem;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
 }
 
 .note-edit-btn:hover {
-  background: rgba(74, 222, 128, 0.2);
-  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
 }
 
 .note-delete-btn:hover {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
 }
 
 .note-content {
@@ -110,6 +119,11 @@
   white-space: pre-wrap;
   word-break: break-word;
   flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
 }
 
 .note-footer {
@@ -255,6 +269,8 @@
 
   .note-card {
     padding: 1rem;
+    min-height: 180px;
+    max-height: 180px;
   }
 
   .note-title {
@@ -280,12 +296,9 @@
 }
 
 @media (max-width: 480px) {
-  .note-card-header {
-    flex-direction: column;
-  }
-
   .note-actions {
-    align-self: flex-end;
+    top: 0.75rem;
+    right: 0.75rem;
   }
 
   .add-note-btn {

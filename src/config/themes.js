@@ -1,4 +1,30 @@
 export const themes = {
+  black: {
+    name: 'Black',
+    colors: {
+      primaryColor: '#4ade80',
+      primaryDark: '#22c55e',
+      bgColor: '#000000',
+      cardBg: '#0a0a0a',
+      textPrimary: '#ffffff',
+      textSecondary: '#a0a0a0',
+      borderColor: '#1a1a1a',
+      dangerColor: '#ef4444'
+    }
+  },
+  white: {
+    name: 'White',
+    colors: {
+      primaryColor: '#22c55e',
+      primaryDark: '#16a34a',
+      bgColor: '#ffffff',
+      cardBg: '#f5f5f5',
+      textPrimary: '#000000',
+      textSecondary: '#666666',
+      borderColor: '#e0e0e0',
+      dangerColor: '#dc2626'
+    }
+  },
   dark: {
     name: 'Dark',
     colors: {

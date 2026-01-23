@@ -55,7 +55,7 @@ function AddHabitModal({ onClose, onAdd }) {
               id="habitEmoji"
               value={emoji}
               onChange={(e) => setEmoji(e.target.value)}
-              placeholder="🎯"
+              placeholder="⭐"
               maxLength="2"
             />
           </div>

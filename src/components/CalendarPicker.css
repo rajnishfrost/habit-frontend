@@ -109,3 +109,106 @@
   background: var(--border-color);
   color: var(--text-primary);
 }
+
+/* Mobile Responsive Styles */
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .calendar-modal {
+    padding: 1rem;
+    width: 90%;
+    max-width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .calendar-header {
+    margin-bottom: 1rem;
+  }
+
+  .calendar-header h3 {
+    font-size: 1rem;
+  }
+
+  .calendar-nav-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .calendar-grid {
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .calendar-weekday {
+    font-size: 0.75rem;
+    padding: 0.35rem;
+  }
+
+  .calendar-day {
+    font-size: 0.75rem;
+    border-radius: 6px;
+    min-height: 36px;
+  }
+
+  .calendar-close-btn {
+    padding: 0.65rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .modal-overlay {
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .calendar-modal {
+    padding: 0.85rem;
+    width: 92%;
+    max-width: 300px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .calendar-header {
+    margin-bottom: 0.85rem;
+  }
+
+  .calendar-header h3 {
+    font-size: 0.95rem;
+  }
+
+  .calendar-nav-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .calendar-grid {
+    gap: 0.25rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .calendar-weekday {
+    font-size: 0.7rem;
+    padding: 0.3rem;
+  }
+
+  .calendar-day {
+    font-size: 0.7rem;
+    border-radius: 5px;
+    min-height: 32px;
+  }
+
+  .calendar-close-btn {
+    padding: 0.6rem;
+    font-size: 0.8rem;
+  }
+}

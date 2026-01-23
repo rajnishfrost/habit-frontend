@@ -302,7 +302,13 @@ function Charts({ habits, onClose }) {
 
           <div className="stats-summary">
             <div className="stat-card">
-              <span className="stat-icon">📊</span>
+              <span className="stat-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
               <div>
                 <div className="stat-title">Average Completion</div>
                 <div className="stat-number">
@@ -314,7 +320,11 @@ function Charts({ habits, onClose }) {
             </div>
 
             <div className="stat-card">
-              <span className="stat-icon">🔥</span>
+              <span className="stat-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                </svg>
+              </span>
               <div>
                 <div className="stat-title">Best Day</div>
                 <div className="stat-number">
@@ -324,7 +334,13 @@ function Charts({ habits, onClose }) {
             </div>
 
             <div className="stat-card">
-              <span className="stat-icon">🎯</span>
+              <span className="stat-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M16 8l-8 8"></path>
+                  <path d="M8 8h8v8"></path>
+                </svg>
+              </span>
               <div>
                 <div className="stat-title">Total Habits</div>
                 <div className="stat-number">{habits.length}</div>

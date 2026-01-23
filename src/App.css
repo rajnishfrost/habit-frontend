@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+  height: 100%;
+}
+
 :root {
   --primary-color: #4ade80;
   --primary-dark: #22c55e;
@@ -24,14 +29,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--bg-color);
   color: var(--text-primary);
-  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+  height: 100%;
 }
 
 .app {
   max-width: 600px;
   margin: 0 auto;
-  padding: 1rem;
-  min-height: 100vh;
+  padding: 1rem 0;
+  padding-bottom: 2rem;
 }
 
 /* Loading State */
@@ -64,13 +72,16 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
-  padding: 0.75rem 0;
+  padding: 0.75rem 20px;
+  gap: 1.5rem;
 }
 
 .user-info {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
 }
 
 .user-greeting {
@@ -223,16 +234,29 @@ body {
   grid-template-columns: 1fr 1fr 1fr;
   gap: 1rem;
   margin-bottom: 2rem;
+  padding: 0 20px;
+}
+
+.action-buttons .add-habit-btn {
+  grid-column: span 3;
 }
 
 .action-btn {
   padding: 1rem;
   border-radius: 12px;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
   border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.action-btn svg {
+  flex-shrink: 0;
 }
 
 .weekly-btn {
@@ -271,6 +295,7 @@ body {
   text-align: center;
   margin-bottom: 2rem;
   position: relative;
+  padding: 0 20px;
 }
 
 /* Install Prompt */
@@ -350,10 +375,10 @@ body {
 }
 
 .stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
+  padding: 0 20px;
 }
 
 .stat-box {
@@ -363,7 +388,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 120px;
   box-shadow: var(--shadow);
 }
 
@@ -386,9 +410,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
   margin-bottom: 1.5rem;
-  flex-wrap: wrap;
+  padding: 0 20px;
+  position: relative;
+  min-height: 50px;
 }
 
 .date-btn {
@@ -400,6 +425,15 @@ body {
   cursor: pointer;
   font-size: 1rem;
   transition: all 0.2s;
+  position: absolute;
+}
+
+.date-btn:first-child {
+  left: 20px;
+}
+
+.date-btn:last-child {
+  right: 20px;
 }
 
 .date-btn:hover {
@@ -411,8 +445,11 @@ body {
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
-  min-width: 180px;
   text-align: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
 }
 
 .today-btn {
@@ -435,6 +472,7 @@ body {
 .progress-container {
   margin-bottom: 2rem;
   position: relative;
+  padding: 0 20px;
 }
 
 .progress-bar {
@@ -454,7 +492,7 @@ body {
 
 .progress-text {
   position: absolute;
-  right: 0;
+  right: 20px;
   top: -1.5rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -467,6 +505,7 @@ body {
   flex-direction: column;
   gap: 0.75rem;
   margin-bottom: 2rem;
+  padding: 0 20px;
 }
 
 .empty-state {
@@ -479,10 +518,10 @@ body {
 .habit-item {
   background: var(--card-bg);
   border-radius: 12px;
-  padding: 1rem;
+  padding: 0.5rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   transition: all 0.2s;
   box-shadow: var(--shadow);
 }
@@ -502,13 +541,14 @@ body {
   border: none;
   color: var(--text-secondary);
   cursor: grab;
-  padding: 0.25rem;
+  padding: 0.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0.4;
   transition: all 0.2s;
   touch-action: none;
+  font-size: 0.7rem;
 }
 
 .drag-handle:hover:not(.disabled) {
@@ -536,14 +576,15 @@ body {
 }
 
 .habit-checkbox {
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--border-color);
-  border-radius: 6px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
+  font-size: 12px;
 }
 
 .habit-item.completed .habit-checkbox {
@@ -557,11 +598,11 @@ body {
 }
 
 .habit-emoji {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
 }
 
 .habit-name {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--text-primary);
   flex: 1;
 }
@@ -579,36 +620,28 @@ body {
   opacity: 0.6;
   transition: all 0.2s;
   padding: 0.25rem;
+  color: #ef4444;
 }
 
 .delete-btn:hover {
   opacity: 1;
   transform: scale(1.1);
+  color: #dc2626;
 }
 
-/* Add Habit Button */
-.add-habit-btn {
-  width: 100%;
+/* Add Habit Button (in grid) */
+.action-buttons .add-habit-btn {
   background: var(--primary-color);
-  border: none;
   color: var(--bg-color);
-  padding: 1rem;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: var(--shadow);
-  margin-bottom: 1rem;
 }
 
-.add-habit-btn:hover {
+.action-buttons .add-habit-btn:hover {
   background: var(--primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px -2px rgb(0 0 0 / 0.2);
+  box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
 }
 
-.add-habit-btn:active {
+.action-buttons .add-habit-btn:active {
   transform: translateY(0);
 }
 
@@ -650,10 +683,10 @@ body {
 .modal-content {
   background: var(--card-bg);
   border-radius: 16px;
-  padding: 2rem;
+  padding: 1.5rem;
   width: 100%;
   max-width: 400px;
-  max-height: 90vh;
+  max-height: 72vh;
   overflow-y: auto;
   box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3);
 }
@@ -859,7 +892,7 @@ body {
 /* Responsive Design */
 @media (max-width: 640px) {
   .app {
-    padding: 0.5rem;
+    padding: 0.5rem 0;
   }
 
   .header h1 {
@@ -895,6 +928,10 @@ body {
 }
 
 @media (max-width: 400px) {
+  .app {
+    padding: 0.5rem 0;
+  }
+
   .stats {
     width: 100%;
   }
@@ -920,7 +957,7 @@ body {
 .habit-info {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.15rem;
   flex: 1;
 }
 
@@ -1031,13 +1068,37 @@ textarea::placeholder {
 /* Action Buttons Grid Update */
 @media (max-width: 768px) {
   .action-buttons {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0;
+  }
+
+  .action-buttons .add-habit-btn {
+    grid-column: span 1;
+  }
+
+  .action-btn {
+    padding: 0.7rem 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
   }
 }
 
 @media (max-width: 600px) {
   .action-buttons {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .action-buttons .add-habit-btn {
+    grid-column: span 1;
+  }
+
+  .action-btn {
+    padding: 0.65rem 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
   }
 }
 
@@ -1197,7 +1258,6 @@ textarea::placeholder {
 
   /* Better touch targets for mobile */
   button,
-  .habit-checkbox,
   .delete-btn,
   .info-btn,
   .week-nav-btn,
@@ -1227,7 +1287,7 @@ textarea::placeholder {
 
   /* Habit item mobile optimization */
   .habit-item {
-    padding: 1rem;
+    padding: 0.5rem;
   }
 
   .habit-name {
