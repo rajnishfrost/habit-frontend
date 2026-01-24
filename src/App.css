@@ -514,25 +514,31 @@ body {
   color: var(--text-secondary);
 }
 
-/* Habit Item */
-.habit-item {
+/* Habit Item Wrapper */
+.habit-item-wrapper {
   background: var(--card-bg);
   border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.habit-item-wrapper.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+/* Habit Item */
+.habit-item {
   padding: 0.5rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   transition: all 0.2s;
-  box-shadow: var(--shadow);
 }
 
 .habit-item:active {
   transform: scale(0.98);
-}
-
-.habit-item.dragging {
-  opacity: 0.5;
-  cursor: grabbing;
 }
 
 /* Drag Handle */
@@ -610,6 +616,25 @@ body {
 .habit-item.completed .habit-name {
   text-decoration: line-through;
   color: var(--text-secondary);
+}
+
+.edit-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.2s;
+  padding: 0.25rem;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  color: var(--primary-dark);
 }
 
 .delete-btn {
@@ -772,6 +797,85 @@ body {
   background: var(--primary-dark);
 }
 
+/* Emoji Grid */
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.emoji-option {
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-option:hover {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.emoji-option.selected {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
+/* Time Inputs */
+.time-inputs {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.time-inputs input[type="time"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-inputs span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* Modal Actions */
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: transparent;
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  border-color: var(--text-secondary);
+  background: var(--border-color);
+}
+
+.modal-actions .submit-btn {
+  flex: 1;
+}
+
 /* Weekly View */
 .weekly-view {
   overflow-x: auto;
@@ -917,6 +1021,30 @@ body {
     padding: 1.5rem;
   }
 
+  .emoji-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+
+  .emoji-option {
+    padding: 0.6rem;
+    font-size: 1.3rem;
+  }
+
+  .time-inputs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .time-inputs span {
+    text-align: center;
+  }
+
+  .time-inputs input[type="time"] {
+    width: 100%;
+  }
+
   .weekly-grid {
     min-width: 500px;
   }
@@ -951,6 +1079,25 @@ body {
   .habit-name {
     font-size: 0.875rem;
   }
+
+  .emoji-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+  }
+
+  .emoji-option {
+    padding: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .time-inputs {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .time-inputs input[type="time"] {
+    width: 100%;
+  }
 }
 
 /* Habit Info Section */
@@ -961,17 +1108,52 @@ body {
   flex: 1;
 }
 
-.habit-time {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+/* Habit Details Section */
+.habit-details {
+  padding: 0.75rem 1rem;
+  background: var(--bg-color);
+  animation: slideDown 0.2s ease-out;
 }
 
-.habit-notes {
-  font-size: 0.75rem;
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.habit-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 0 0 0.75rem 0;
+}
+
+.habit-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  font-style: italic;
-  margin-top: 0.25rem;
-  line-height: 1.4;
+  line-height: 1.5;
+}
+
+.habit-detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.habit-detail-item svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--primary-color);
+}
+
+.habit-detail-item span {
+  flex: 1;
 }
 
 /* Habit Actions */
@@ -984,17 +1166,20 @@ body {
 .info-btn {
   background: transparent;
   border: none;
-  color: var(--text-secondary);
   cursor: pointer;
-  font-size: 1rem;
-  padding: 0.25rem 0.5rem;
+  opacity: 0.6;
   transition: all 0.2s;
-  border-radius: 4px;
+  padding: 0.25rem;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .info-btn:hover {
-  background: var(--border-color);
-  color: var(--primary-color);
+  opacity: 1;
+  transform: scale(1.1);
+  color: var(--primary-dark);
 }
 
 /* Time Input Styling */

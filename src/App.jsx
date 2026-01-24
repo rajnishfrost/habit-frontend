@@ -6,6 +6,7 @@ import HabitList from './components/HabitList';
 import Header from './components/Header';
 import DateSelector from './components/DateSelector';
 import AddHabitModal from './components/AddHabitModal';
+import EditHabitModal from './components/EditHabitModal';
 import WeeklyView from './components/WeeklyView';
 import Charts from './components/Charts';
 import Notes from './components/Notes';
@@ -18,6 +19,8 @@ function App() {
   const [habits, setHabits] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editingHabit, setEditingHabit] = useState(null);
   const [showWeeklyModal, setShowWeeklyModal] = useState(false);
   const [showChartsModal, setShowChartsModal] = useState(false);
   const [showNotesModal, setShowNotesModal] = useState(false);
@@ -119,6 +122,44 @@ function App() {
       setShowAddModal(false);
     } catch (error) {
       console.error('Error adding habit:', error);
+    }
+  };
+
+  const handleEditHabit = (habitId) => {
+    const habit = habits.find(h => h.id === habitId);
+    setEditingHabit(habit);
+    setShowEditModal(true);
+  };
+
+  const editHabit = async (habitData) => {
+    try {
+      const dateKey = getDateKey(selectedDate);
+
+      // Send update request with current date to affect present and future only
+      await habitAPI.update(habitData.id, {
+        name: habitData.name,
+        emoji: habitData.emoji,
+        timeRange: habitData.timeRange,
+        notes: habitData.notes,
+        effectiveDate: dateKey // This tells backend to only update from this date forward
+      });
+
+      // Update local state
+      setHabits(habits.map(h =>
+        h.id === habitData.id ? { ...h, ...habitData } : h
+      ));
+
+      setShowEditModal(false);
+      setEditingHabit(null);
+    } catch (error) {
+      console.error('Error editing habit:', error);
+      setConfirmModal({
+        title: 'Error',
+        message: error.response?.data?.message || 'Failed to update habit. Please try again.',
+        onConfirm: () => setConfirmModal(null),
+        confirmText: 'OK',
+        showCancel: false
+      });
     }
   };
 
@@ -278,6 +319,7 @@ function App() {
         selectedDate={selectedDate}
         onToggle={toggleHabit}
         onDelete={handleDeleteHabit}
+        onEdit={handleEditHabit}
         onReorder={handleReorder}
       />
 
@@ -333,6 +375,17 @@ function App() {
         <AddHabitModal
           onClose={() => setShowAddModal(false)}
           onAdd={addHabit}
+        />
+      )}
+
+      {showEditModal && editingHabit && (
+        <EditHabitModal
+          habit={editingHabit}
+          onClose={() => {
+            setShowEditModal(false);
+            setEditingHabit(null);
+          }}
+          onEdit={editHabit}
         />
       )}
 

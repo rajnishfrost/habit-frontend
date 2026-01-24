@@ -16,7 +16,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import HabitItem from './HabitItem';
 
-function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, isPastDate }) {
+function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, isPastDate }) {
   const {
     attributes,
     listeners,
@@ -38,6 +38,7 @@ function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, isPastDate 
         isCompleted={isCompleted}
         onToggle={onToggle}
         onDelete={onDelete}
+        onEdit={onEdit}
         dragHandleProps={isPastDate ? {} : { ...attributes, ...listeners }}
         isDragging={isDragging}
         isPastDate={isPastDate}
@@ -46,7 +47,7 @@ function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, isPastDate 
   );
 }
 
-function HabitList({ habits, selectedDate, onToggle, onDelete, onReorder }) {
+function HabitList({ habits, selectedDate, onToggle, onDelete, onEdit, onReorder }) {
   const getDateKey = (date) => {
     return date.toISOString().split('T')[0];
   };
@@ -112,6 +113,7 @@ function HabitList({ habits, selectedDate, onToggle, onDelete, onReorder }) {
                 isCompleted={habit.completions[dateKey] || false}
                 onToggle={() => onToggle(habit.id)}
                 onDelete={() => onDelete(habit.id)}
+                onEdit={() => onEdit(habit.id)}
                 isPastDate={isPastDate()}
               />
             ))}
