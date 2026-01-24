@@ -12,7 +12,7 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [currentTheme, setCurrentTheme] = useState('black');
+  const [currentTheme, setCurrentTheme] = useState('dark');
   const [customColors, setCustomColors] = useState(null);
 
   // Load theme from localStorage on mount
@@ -31,8 +31,8 @@ export const ThemeProvider = ({ children }) => {
         applyTheme(themes[savedTheme].colors);
       }
     } else {
-      // Apply default black theme
-      applyTheme(themes.black.colors);
+      // Apply default dark theme (Slate dark blue)
+      applyTheme(themes.dark.colors);
     }
   }, []);
 
