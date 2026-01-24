@@ -10,8 +10,8 @@
 }
 
 .add-note-btn {
-  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: var(--bg-color);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -21,12 +21,12 @@
   transition: all 0.3s ease;
   margin-bottom: 1.5rem;
   width: 100%;
-  box-shadow: 0 4px 6px rgba(74, 222, 128, 0.2);
+  box-shadow: 0 4px 6px rgba(128, 128, 128, 0.2);
 }
 
 .add-note-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 6px 12px rgba(128, 128, 128, 0.3);
 }
 
 .notes-loading,
@@ -44,8 +44,8 @@
 }
 
 .note-card {
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1.25rem;
   transition: all 0.3s ease;
@@ -56,7 +56,7 @@
 }
 
 .note-card:hover {
-  border-color: rgba(74, 222, 128, 0.4);
+  border-color: var(--primary-color);
   transform: translateY(-4px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 }
@@ -70,7 +70,7 @@
 }
 
 .note-title {
-  color: #4ade80;
+  color: var(--primary-color);
   font-size: 1.2rem;
   font-weight: 600;
   margin: 0;
@@ -102,8 +102,8 @@
 }
 
 .note-edit-btn:hover {
-  background: rgba(74, 222, 128, 0.1);
-  color: #4ade80;
+  background: var(--border-color);
+  color: var(--primary-color);
 }
 
 .note-delete-btn:hover {
@@ -130,7 +130,7 @@
   display: flex;
   justify-content: flex-end;
   padding-top: 0.5rem;
-  border-top: 1px solid rgba(74, 222, 128, 0.1);
+  border-top: 1px solid var(--border-color);
 }
 
 .note-date {
@@ -153,8 +153,8 @@
 }
 
 .note-form-modal {
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-  border: 2px solid rgba(74, 222, 128, 0.3);
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
   border-radius: 16px;
   padding: 2rem;
   max-width: 600px;
@@ -172,7 +172,7 @@
 }
 
 .note-form-header h3 {
-  color: #4ade80;
+  color: var(--primary-color);
   font-size: 1.5rem;
   margin: 0;
 }
@@ -193,11 +193,11 @@
 .form-group input,
 .form-group textarea {
   width: 100%;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 0.75rem;
-  color: #f1f5f9;
+  color: var(--text-primary);
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s ease;
@@ -206,8 +206,8 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.1);
 }
 
 .form-group textarea {
@@ -241,14 +241,14 @@
 }
 
 .save-btn {
-  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-  color: white;
-  box-shadow: 0 4px 6px rgba(74, 222, 128, 0.2);
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: var(--bg-color);
+  box-shadow: 0 4px 6px rgba(128, 128, 128, 0.2);
 }
 
 .save-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 6px 12px rgba(128, 128, 128, 0.3);
 }
 
 /* Mobile Responsiveness */

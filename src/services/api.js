@@ -27,6 +27,7 @@ export const authAPI = {
   login: (data) => api.post('/auth/login', data),
   getMe: () => api.get('/auth/me'),
   changePassword: (data) => api.put('/auth/change-password', data),
+  updateTheme: (theme) => api.put('/auth/theme', { theme }),
 };
 
 // Habit APIs

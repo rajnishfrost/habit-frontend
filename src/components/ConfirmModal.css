@@ -67,7 +67,7 @@
 .confirm-btn.primary:hover {
   background: var(--primary-dark);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.4);
+  box-shadow: 0 4px 12px rgba(128, 128, 128, 0.4);
 }
 
 @media (max-width: 600px) {

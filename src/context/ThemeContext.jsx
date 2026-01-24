@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { themes, applyTheme } from '../config/themes';
+import { authAPI } from '../services/api';
 
 const ThemeContext = createContext();
 
@@ -12,56 +13,69 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [currentTheme, setCurrentTheme] = useState('dark');
-  const [customColors, setCustomColors] = useState(null);
+  const [currentTheme, setCurrentTheme] = useState('black');
 
   // Load theme from localStorage on mount
   useEffect(() => {
     const savedTheme = localStorage.getItem('appTheme');
-    const savedCustomColors = localStorage.getItem('customThemeColors');
 
-    if (savedTheme) {
+    if (savedTheme && themes[savedTheme]) {
       setCurrentTheme(savedTheme);
-
-      if (savedTheme === 'custom' && savedCustomColors) {
-        const colors = JSON.parse(savedCustomColors);
-        setCustomColors(colors);
-        applyTheme(colors);
-      } else if (themes[savedTheme]) {
-        applyTheme(themes[savedTheme].colors);
-      }
+      applyTheme(themes[savedTheme].colors);
     } else {
-      // Apply default dark theme (Slate dark blue)
-      applyTheme(themes.dark.colors);
+      // Apply default black theme
+      applyTheme(themes.black.colors);
     }
+
+    // Listen for user theme loaded event from AuthContext
+    const handleUserThemeLoaded = (event) => {
+      const { theme } = event.detail;
+      if (theme && themes[theme]) {
+        setCurrentTheme(theme);
+        localStorage.setItem('appTheme', theme);
+        applyTheme(themes[theme].colors);
+      }
+    };
+
+    window.addEventListener('userThemeLoaded', handleUserThemeLoaded);
+
+    return () => {
+      window.removeEventListener('userThemeLoaded', handleUserThemeLoaded);
+    };
   }, []);
 
-  const changeTheme = (themeName) => {
-    setCurrentTheme(themeName);
-    localStorage.setItem('appTheme', themeName);
-
-    if (themeName === 'custom' && customColors) {
-      applyTheme(customColors);
-    } else if (themes[themeName]) {
+  const changeTheme = async (themeName) => {
+    if (themes[themeName]) {
+      setCurrentTheme(themeName);
+      localStorage.setItem('appTheme', themeName);
       applyTheme(themes[themeName].colors);
+
+      // Save to database if user is logged in
+      const token = localStorage.getItem('token');
+      if (token) {
+        try {
+          await authAPI.updateTheme(themeName);
+        } catch (error) {
+          console.error('Failed to save theme to database:', error);
+        }
+      }
     }
   };
 
-  const updateCustomColors = (colors) => {
-    setCustomColors(colors);
-    localStorage.setItem('customThemeColors', JSON.stringify(colors));
-
-    if (currentTheme === 'custom') {
-      applyTheme(colors);
+  // Function to set theme from user data (called on login)
+  const setThemeFromUser = (themeName) => {
+    if (themes[themeName]) {
+      setCurrentTheme(themeName);
+      localStorage.setItem('appTheme', themeName);
+      applyTheme(themes[themeName].colors);
     }
   };
 
   const value = {
     currentTheme,
-    customColors,
     themes,
     changeTheme,
-    updateCustomColors
+    setThemeFromUser
   };
 
   return (

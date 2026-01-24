@@ -11,6 +11,12 @@ function Charts({ habits, onClose }) {
   const [customEnd, setCustomEnd] = useState('');
   const [showCustomRange, setShowCustomRange] = useState(false);
 
+  // Get theme colors from CSS variables
+  const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+  const primaryDark = getComputedStyle(document.documentElement).getPropertyValue('--primary-dark').trim();
+  const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim();
+  const cardBg = getComputedStyle(document.documentElement).getPropertyValue('--card-bg').trim();
+
   const getDateRange = () => {
     const days = [];
     let startDate;
@@ -87,13 +93,13 @@ function Charts({ habits, onClose }) {
       {
         label: 'Daily Progress (%)',
         data: dailyProgress,
-        borderColor: '#4ade80',
-        backgroundColor: 'rgba(74, 222, 128, 0.1)',
+        borderColor: primaryColor,
+        backgroundColor: `${primaryColor}1a`,
         tension: 0.4,
         fill: true,
         pointRadius: days.length > 30 ? 2 : 6,
         pointHoverRadius: days.length > 30 ? 4 : 8,
-        pointBackgroundColor: '#4ade80',
+        pointBackgroundColor: primaryColor,
         pointBorderColor: '#fff',
         pointBorderWidth: 2,
       }
@@ -117,17 +123,17 @@ function Charts({ habits, onClose }) {
       title: {
         display: true,
         text: `${getRangeLabel()} - Progress Trend`,
-        color: '#4ade80',
+        color: primaryColor,
         font: {
           size: 18,
           weight: 'bold'
         }
       },
       tooltip: {
-        backgroundColor: '#1e293b',
+        backgroundColor: cardBg,
         titleColor: '#f1f5f9',
         bodyColor: '#f1f5f9',
-        borderColor: '#4ade80',
+        borderColor: primaryColor,
         borderWidth: 1,
         padding: 12,
         displayColors: false,
@@ -175,8 +181,8 @@ function Charts({ habits, onClose }) {
     datasets: [
       {
         data: [todayCompleted, todayPending],
-        backgroundColor: ['#4ade80', '#334155'],
-        borderColor: ['#22c55e', '#1e293b'],
+        backgroundColor: [primaryColor, borderColor],
+        borderColor: [primaryDark, cardBg],
         borderWidth: 2,
       }
     ]
@@ -200,17 +206,17 @@ function Charts({ habits, onClose }) {
       title: {
         display: true,
         text: "Today's Completion",
-        color: '#4ade80',
+        color: primaryColor,
         font: {
           size: 18,
           weight: 'bold'
         }
       },
       tooltip: {
-        backgroundColor: '#1e293b',
+        backgroundColor: cardBg,
         titleColor: '#f1f5f9',
         bodyColor: '#f1f5f9',
-        borderColor: '#4ade80',
+        borderColor: primaryColor,
         borderWidth: 1,
         padding: 12,
         callbacks: {

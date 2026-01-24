@@ -10,8 +10,8 @@ html {
 }
 
 :root {
-  --primary-color: #4ade80;
-  --primary-dark: #22c55e;
+  --primary-color: #ffffff;
+  --primary-dark: #e0e0e0;
   --bg-color: #0f172a;
   --card-bg: #1e293b;
   --text-primary: #f1f5f9;
@@ -33,6 +33,30 @@ body {
   margin: 0;
   overflow-x: hidden;
   height: 100%;
+}
+
+/* Global Input & Textarea Styles */
+input,
+textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Global Autofill Override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary) !important;
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-color) inset !important;
+  box-shadow: 0 0 0px 1000px var(--bg-color) inset !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  border-color: var(--border-color) !important;
 }
 
 .app {
@@ -101,7 +125,7 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
   border: 2px solid var(--border-color);
-  color: white;
+  color: var(--bg-color);
   font-weight: 700;
   font-size: 1.1rem;
   display: flex;
@@ -114,7 +138,7 @@ body {
 
 .profile-avatar:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 6px 12px rgba(128, 128, 128, 0.3);
 }
 
 .profile-dropdown {
@@ -157,7 +181,7 @@ body {
   height: 50px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  color: white;
+  color: var(--bg-color);
   font-weight: 700;
   font-size: 1.5rem;
   display: flex;
@@ -211,7 +235,7 @@ body {
 }
 
 .dropdown-item:hover {
-  background: rgba(74, 222, 128, 0.1);
+  background: var(--border-color);
   color: var(--primary-color);
 }
 
@@ -271,23 +295,27 @@ body {
 }
 
 .charts-btn {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
+  background: var(--card-bg);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
 }
 
 .charts-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  background: var(--primary-color);
+  color: var(--bg-color);
 }
 
 .notes-btn {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: white;
+  background: var(--card-bg);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
 }
 
 .notes-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+  background: var(--primary-color);
+  color: var(--bg-color);
 }
 
 /* Header */
@@ -306,7 +334,7 @@ body {
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  background: #000000;
   border-radius: 12px;
   box-shadow: var(--shadow);
   animation: slideDown 0.3s ease-out;
@@ -645,13 +673,13 @@ body {
   opacity: 0.6;
   transition: all 0.2s;
   padding: 0.25rem;
-  color: #ef4444;
+  color: var(--danger-color);
 }
 
 .delete-btn:hover {
   opacity: 1;
   transform: scale(1.1);
-  color: #dc2626;
+  color: var(--danger-color);
 }
 
 /* Add Habit Button (in grid) */
@@ -663,7 +691,7 @@ body {
 .action-buttons .add-habit-btn:hover {
   background: var(--primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 6px 12px rgba(128, 128, 128, 0.3);
 }
 
 .action-buttons .add-habit-btn:active {
@@ -826,7 +854,7 @@ body {
 .emoji-option.selected {
   border-color: var(--primary-color);
   background: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.2);
 }
 
 /* Time Inputs */
@@ -1301,7 +1329,7 @@ textarea::placeholder {
 
 .archive-btn:hover {
   background: var(--border-color);
-  color: #f59e0b;
+  color: var(--text-primary);
   transform: scale(1.1);
 }
 
@@ -1391,7 +1419,7 @@ textarea::placeholder {
 .time-range-dropdown:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.1);
 }
 
 /* Custom Range Picker */
@@ -1570,13 +1598,13 @@ textarea::placeholder {
   font-size: 2.2rem;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  color: white;
+  color: var(--bg-color);
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 3px solid var(--primary-color);
-  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 4px 12px rgba(128, 128, 128, 0.3);
 }
 
 .profile-info-section {
@@ -1626,7 +1654,7 @@ textarea::placeholder {
 
 .btn-change-password:hover {
   background: var(--primary-color);
-  color: white;
+  color: var(--bg-color);
 }
 
 .change-password-form {
@@ -1673,7 +1701,7 @@ textarea::placeholder {
   outline: none;
   border-color: var(--primary-color);
   background: var(--card-bg);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.1);
 }
 
 .form-group input:disabled {
@@ -1719,7 +1747,7 @@ textarea::placeholder {
   padding: 0.75rem;
   background: var(--primary-color);
   border: none;
-  color: white;
+  color: var(--bg-color);
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.95rem;
@@ -1748,7 +1776,7 @@ textarea::placeholder {
 
 .success-message {
   padding: 0.75rem;
-  background: rgba(74, 222, 128, 0.1);
+  background: var(--card-bg);
   border: 1px solid var(--primary-color);
   border-radius: 8px;
   color: var(--primary-color);
@@ -1838,7 +1866,7 @@ textarea::placeholder {
 
 .theme-card.active {
   border-color: var(--primary-color);
-  background: rgba(74, 222, 128, 0.05);
+  background: rgba(128, 128, 128, 0.05);
 }
 
 /* Theme Preview */
@@ -1910,7 +1938,7 @@ textarea::placeholder {
   justify-content: center;
   font-size: 0.875rem;
   font-weight: bold;
-  box-shadow: 0 2px 6px rgba(74, 222, 128, 0.4);
+  box-shadow: 0 2px 6px rgba(128, 128, 128, 0.4);
 }
 
 /* Custom Theme Editor */
@@ -1990,7 +2018,7 @@ textarea::placeholder {
 .color-picker-item input[type="color"]:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.1);
 }
 
 .color-picker-item span {
@@ -2020,7 +2048,7 @@ textarea::placeholder {
 .apply-custom-btn:hover {
   background: var(--primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 6px 12px rgba(128, 128, 128, 0.3);
 }
 
 .apply-custom-btn:active {

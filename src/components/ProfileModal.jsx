@@ -111,7 +111,7 @@ function ProfileModal({ onClose }) {
               </button>
             ) : (
               <div className="change-password-form">
-                <h3>Change Password</h3>
+                <h3>change password</h3>
 
                 {error && <div className="error-message">{error}</div>}
                 {success && <div className="success-message">{success}</div>}
@@ -171,7 +171,7 @@ function ProfileModal({ onClose }) {
                       className="btn-submit"
                       disabled={loading}
                     >
-                      {loading ? 'Changing...' : 'Change Password'}
+                      {loading ? 'Saving...' : 'Save'}
                     </button>
                   </div>
                 </form>

@@ -37,9 +37,15 @@ export const AuthProvider = ({ children }) => {
     try {
       setError(null);
       const response = await authAPI.login({ email, password });
-      const { token, ...userData } = response.data.data;
+      const { token, theme, ...userData } = response.data.data;
       localStorage.setItem('token', token);
-      setUser(userData);
+      setUser({ theme, ...userData });
+
+      // Trigger theme update event for ThemeContext to pick up
+      if (theme) {
+        window.dispatchEvent(new CustomEvent('userThemeLoaded', { detail: { theme } }));
+      }
+
       return { success: true };
     } catch (error) {
       const message = error.response?.data?.message || 'Login failed';
@@ -52,9 +58,15 @@ export const AuthProvider = ({ children }) => {
     try {
       setError(null);
       const response = await authAPI.register({ name, email, password });
-      const { token, ...userData } = response.data.data;
+      const { token, theme, ...userData } = response.data.data;
       localStorage.setItem('token', token);
-      setUser(userData);
+      setUser({ theme, ...userData });
+
+      // Trigger theme update event for ThemeContext to pick up
+      if (theme) {
+        window.dispatchEvent(new CustomEvent('userThemeLoaded', { detail: { theme } }));
+      }
+
       return { success: true };
     } catch (error) {
       const message = error.response?.data?.message || 'Registration failed';
