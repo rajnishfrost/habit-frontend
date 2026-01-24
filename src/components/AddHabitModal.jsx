@@ -1,18 +1,40 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { suggestEmojis } from '../utils/emojiSuggestions';
 
 function AddHabitModal({ onClose, onAdd }) {
   const [name, setName] = useState('');
   const [emoji, setEmoji] = useState('');
+  const [emojiSuggestions, setEmojiSuggestions] = useState([]);
   const [timeStart, setTimeStart] = useState('');
   const [timeEnd, setTimeEnd] = useState('');
   const [notes, setNotes] = useState('');
+
+  // Auto-suggest emoji when habit name changes
+  useEffect(() => {
+    const fetchEmojis = async () => {
+      if (name.trim()) {
+        const suggestions = await suggestEmojis(name);
+        setEmojiSuggestions(suggestions);
+        // Auto-select first suggestion
+        if (suggestions.length > 0) {
+          setEmoji(suggestions[0].emoji);
+        } else {
+          setEmoji(''); // No suggestions, leave blank
+        }
+      } else {
+        setEmojiSuggestions([]);
+        setEmoji('');
+      }
+    };
+    fetchEmojis();
+  }, [name]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (name.trim()) {
       const habitData = {
         name: name.trim(),
-        emoji: emoji || '✅',
+        emoji: emoji || '',
         timeRange: {
           start: timeStart || null,
           end: timeEnd || null
@@ -22,6 +44,7 @@ function AddHabitModal({ onClose, onAdd }) {
       onAdd(habitData);
       setName('');
       setEmoji('');
+      setEmojiSuggestions([]);
       setTimeStart('');
       setTimeEnd('');
       setNotes('');
@@ -50,6 +73,21 @@ function AddHabitModal({ onClose, onAdd }) {
           </div>
           <div className="form-group">
             <label htmlFor="habitEmoji">Emoji (optional)</label>
+            {emojiSuggestions.length > 0 && (
+              <div className="emoji-suggestions">
+                {emojiSuggestions.map((suggestion, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    className={`emoji-chip ${emoji === suggestion.emoji ? 'selected' : ''}`}
+                    onClick={() => setEmoji(suggestion.emoji)}
+                    title={suggestion.category}
+                  >
+                    {suggestion.emoji}
+                  </button>
+                ))}
+              </div>
+            )}
             <input
               type="text"
               id="habitEmoji"

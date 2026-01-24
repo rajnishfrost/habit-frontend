@@ -2049,3 +2049,32 @@ textarea::placeholder {
   scrollbar-width: thin;
   scrollbar-color: var(--border-color) transparent;
 }
+
+/* Emoji Suggestions */
+.emoji-suggestions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.emoji-chip {
+  font-size: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.emoji-chip:hover {
+  transform: scale(1.1);
+  border-color: var(--primary-color);
+}
+
+.emoji-chip.selected {
+  border-color: var(--primary-color);
+  background: var(--primary-color-light, rgba(99, 102, 241, 0.1));
+  box-shadow: 0 0 0 2px var(--primary-color-light, rgba(99, 102, 241, 0.2));
+}

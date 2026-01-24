@@ -133,21 +133,16 @@ function App() {
 
   const editHabit = async (habitData) => {
     try {
-      const dateKey = getDateKey(selectedDate);
-
-      // Send update request with current date to affect present and future only
+      // Send update request without effectiveDate to update the existing habit
       await habitAPI.update(habitData.id, {
         name: habitData.name,
         emoji: habitData.emoji,
         timeRange: habitData.timeRange,
-        notes: habitData.notes,
-        effectiveDate: dateKey // This tells backend to only update from this date forward
+        notes: habitData.notes
       });
 
-      // Update local state
-      setHabits(habits.map(h =>
-        h.id === habitData.id ? { ...h, ...habitData } : h
-      ));
+      // Reload habits to get the updated data from server
+      await loadHabits();
 
       setShowEditModal(false);
       setEditingHabit(null);
