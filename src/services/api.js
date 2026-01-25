@@ -1,15 +1,25 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const LOCAL_API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4001/api';
+const AUTH_API_URL = import.meta.env.VITE_AUTH_API_URL || 'http://161.118.173.163:4000/api';
 
+// Local API instance (for habits and notes)
 const api = axios.create({
-  baseURL: API_URL,
+  baseURL: LOCAL_API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Add token to requests
+// Auth API instance (deployed server)
+const authApi = axios.create({
+  baseURL: AUTH_API_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Add token to local API requests
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -21,13 +31,25 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Auth APIs
+// Add token to auth API requests
+authApi.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Auth APIs (using deployed server)
 export const authAPI = {
-  register: (data) => api.post('/auth/signup', data),
-  login: (data) => api.post('/auth/login', data),
-  getMe: () => api.get('/auth/me'),
-  updateProfile: (data) => api.put('/users/profile', data),
-  changePassword: (data) => api.put('/users/password', data),
+  register: (data) => authApi.post('/auth/signup', data),
+  login: (data) => authApi.post('/auth/login', data),
+  getMe: () => authApi.get('/auth/me'),
+  updateProfile: (data) => authApi.put('/users/profile', data),
+  changePassword: (data) => authApi.put('/users/password', data),
 };
 
 // Habit APIs

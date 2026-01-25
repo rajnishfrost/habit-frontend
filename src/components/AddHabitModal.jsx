@@ -9,9 +9,10 @@ function AddHabitModal({ onClose, onAdd }) {
   const [timeEnd, setTimeEnd] = useState('');
   const [notes, setNotes] = useState('');
 
-  // Auto-suggest emoji when habit name changes
+  // Auto-suggest emoji when habit name changes (with debounce)
   useEffect(() => {
-    const fetchEmojis = async () => {
+    // Debounce: wait 300ms after user stops typing
+    const timeoutId = setTimeout(async () => {
       if (name.trim()) {
         const suggestions = await suggestEmojis(name);
         setEmojiSuggestions(suggestions);
@@ -25,8 +26,10 @@ function AddHabitModal({ onClose, onAdd }) {
         setEmojiSuggestions([]);
         setEmoji('');
       }
-    };
-    fetchEmojis();
+    }, 300);
+
+    // Cleanup: cancel the timeout if name changes again before 300ms
+    return () => clearTimeout(timeoutId);
   }, [name]);
 
   const handleSubmit = (e) => {
