@@ -23,11 +23,11 @@ api.interceptors.request.use(
 
 // Auth APIs
 export const authAPI = {
-  register: (data) => api.post('/auth/register', data),
+  register: (data) => api.post('/auth/signup', data),
   login: (data) => api.post('/auth/login', data),
   getMe: () => api.get('/auth/me'),
-  changePassword: (data) => api.put('/auth/change-password', data),
-  updateTheme: (theme) => api.put('/auth/theme', { theme }),
+  updateProfile: (data) => api.put('/users/profile', data),
+  changePassword: (data) => api.put('/users/password', data),
 };
 
 // Habit APIs

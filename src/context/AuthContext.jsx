@@ -25,7 +25,7 @@ export const AuthProvider = ({ children }) => {
     if (token) {
       try {
         const response = await authAPI.getMe();
-        setUser(response.data.data);
+        setUser(response.data);
       } catch (error) {
         localStorage.removeItem('token');
       }
@@ -37,14 +37,9 @@ export const AuthProvider = ({ children }) => {
     try {
       setError(null);
       const response = await authAPI.login({ email, password });
-      const { token, theme, ...userData } = response.data.data;
+      const { token, _id, name, email: userEmail } = response.data;
       localStorage.setItem('token', token);
-      setUser({ theme, ...userData });
-
-      // Trigger theme update event for ThemeContext to pick up
-      if (theme) {
-        window.dispatchEvent(new CustomEvent('userThemeLoaded', { detail: { theme } }));
-      }
+      setUser({ _id, name, email: userEmail });
 
       return { success: true };
     } catch (error) {
@@ -58,14 +53,9 @@ export const AuthProvider = ({ children }) => {
     try {
       setError(null);
       const response = await authAPI.register({ name, email, password });
-      const { token, theme, ...userData } = response.data.data;
+      const { token, _id, name: userName, email: userEmail } = response.data;
       localStorage.setItem('token', token);
-      setUser({ theme, ...userData });
-
-      // Trigger theme update event for ThemeContext to pick up
-      if (theme) {
-        window.dispatchEvent(new CustomEvent('userThemeLoaded', { detail: { theme } }));
-      }
+      setUser({ _id, name: userName, email: userEmail });
 
       return { success: true };
     } catch (error) {
@@ -80,6 +70,31 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const updateProfile = async (name, email) => {
+    try {
+      setError(null);
+      const response = await authAPI.updateProfile({ name, email });
+      setUser(response.data);
+      return { success: true };
+    } catch (error) {
+      const message = error.response?.data?.message || 'Profile update failed';
+      setError(message);
+      return { success: false, message };
+    }
+  };
+
+  const changePassword = async (currentPassword, newPassword) => {
+    try {
+      setError(null);
+      await authAPI.changePassword({ currentPassword, newPassword });
+      return { success: true };
+    } catch (error) {
+      const message = error.response?.data?.message || 'Password change failed';
+      setError(message);
+      return { success: false, message };
+    }
+  };
+
   const value = {
     user,
     loading,
@@ -87,6 +102,8 @@ export const AuthProvider = ({ children }) => {
     login,
     register,
     logout,
+    updateProfile,
+    changePassword,
     isAuthenticated: !!user,
   };
 
