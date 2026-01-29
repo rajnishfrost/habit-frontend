@@ -52,7 +52,13 @@ export const AuthProvider = ({ children }) => {
   const register = async (name, email, password) => {
     try {
       setError(null);
-      const response = await authAPI.register({ name, email, password });
+      const response = await authAPI.register({
+        name,
+        email,
+        password,
+        signup_platform: 'my_habit',
+        signup_way: 'email'
+      });
       const { token, _id, name: userName, email: userEmail } = response.data;
       localStorage.setItem('token', token);
       setUser({ _id, name: userName, email: userEmail });
