@@ -16,7 +16,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import HabitItem from './HabitItem';
 
-function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, isPastDate }) {
+function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, isPastDate, dateKey }) {
   const {
     attributes,
     listeners,
@@ -42,6 +42,7 @@ function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, isP
         dragHandleProps={isPastDate ? {} : { ...attributes, ...listeners }}
         isDragging={isDragging}
         isPastDate={isPastDate}
+        dateKey={dateKey}
       />
     </div>
   );
@@ -115,6 +116,7 @@ function HabitList({ habits, selectedDate, onToggle, onDelete, onEdit, onReorder
                 onDelete={() => onDelete(habit.id)}
                 onEdit={() => onEdit(habit.id)}
                 isPastDate={isPastDate()}
+                dateKey={dateKey}
               />
             ))}
           </SortableContext>

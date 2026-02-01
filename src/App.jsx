@@ -107,9 +107,11 @@ function App() {
   const addHabit = async (habitData) => {
     try {
       // Add current selected date as startDate
+      const dateKey = getDateKey(selectedDate);
       const dataWithStartDate = {
         ...habitData,
-        startDate: selectedDate.toISOString().split('T')[0]
+        startDate: dateKey,
+        currentDate: dateKey
       };
 
       const response = await habitAPI.create(dataWithStartDate);
@@ -127,18 +129,27 @@ function App() {
 
   const handleEditHabit = (habitId) => {
     const habit = habits.find(h => h.id === habitId);
-    setEditingHabit(habit);
+    const dateKey = getDateKey(selectedDate);
+    // Pass habit with date-specific notes
+    const habitWithDateNotes = {
+      ...habit,
+      notes: habit.notes?.[dateKey] || ''
+    };
+    setEditingHabit(habitWithDateNotes);
     setShowEditModal(true);
   };
 
   const editHabit = async (habitData) => {
     try {
-      // Send update request without effectiveDate to update the existing habit
+      const dateKey = getDateKey(selectedDate);
+
+      // Send update request with currentDate for date-specific notes
       await habitAPI.update(habitData.id, {
         name: habitData.name,
         emoji: habitData.emoji,
         timeRange: habitData.timeRange,
-        notes: habitData.notes
+        notes: habitData.notes,
+        currentDate: dateKey
       });
 
       // Reload habits to get the updated data from server

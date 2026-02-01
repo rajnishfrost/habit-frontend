@@ -1,10 +1,12 @@
 import { useState } from 'react';
 
-function HabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, dragHandleProps, isDragging, isPastDate }) {
+function HabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, dragHandleProps, isDragging, isPastDate, dateKey }) {
   const [showDetails, setShowDetails] = useState(false);
 
   const hasTimeRange = habit.timeRange?.start || habit.timeRange?.end;
-  const hasNotes = habit.notes && habit.notes.trim().length > 0;
+  // Get notes for the specific date
+  const currentNotes = habit.notes?.[dateKey] || '';
+  const hasNotes = currentNotes && currentNotes.trim().length > 0;
   const hasDetails = hasTimeRange || hasNotes;
 
   return (
@@ -100,14 +102,17 @@ function HabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, dragHandleP
             </div>
           )}
           {hasNotes && (
-            <div className="habit-detail-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>Notes: {habit.notes}</span>
+            <div className="habit-detail-item" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Notes:</span>
+              </div>
+              <span style={{ whiteSpace: 'pre-line', paddingLeft: '22px' }}>{currentNotes}</span>
             </div>
           )}
         </div>
