@@ -1,11 +1,19 @@
 import { useState } from 'react';
 
+// Get the most recent note on or before the given date (notes carry forward)
+const getNotesForDate = (notes, dateKey) => {
+  if (!notes) return '';
+  if (notes[dateKey]) return notes[dateKey];
+  const pastDates = Object.keys(notes).filter(d => d <= dateKey).sort();
+  return pastDates.length > 0 ? notes[pastDates[pastDates.length - 1]] : '';
+};
+
 function HabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, dragHandleProps, isDragging, isPastDate, dateKey }) {
   const [showDetails, setShowDetails] = useState(false);
 
   const hasTimeRange = habit.timeRange?.start || habit.timeRange?.end;
-  // Get notes for the specific date
-  const currentNotes = habit.notes?.[dateKey] || '';
+  // Get notes for this date (carries forward from most recent note date)
+  const currentNotes = getNotesForDate(habit.notes, dateKey);
   const hasNotes = currentNotes && currentNotes.trim().length > 0;
   const hasDetails = hasTimeRange || hasNotes;
 

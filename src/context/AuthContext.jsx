@@ -17,8 +17,22 @@ export const AuthProvider = ({ children }) => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    checkAuth();
+    checkTokenFromUrl();
   }, []);
+
+  const checkTokenFromUrl = () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tokenFromUrl = urlParams.get('token');
+
+    if (tokenFromUrl) {
+      localStorage.setItem('token', tokenFromUrl);
+      // Full reload to clean URL - replaceState alone doesn't sync with React
+      window.location.replace(window.location.pathname);
+      return;
+    }
+
+    checkAuth();
+  };
 
   const checkAuth = async () => {
     const token = localStorage.getItem('token');
@@ -33,47 +47,10 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   };
 
-  const login = async (email, password) => {
-    try {
-      setError(null);
-      const response = await authAPI.login({ email, password });
-      const { token, _id, name, email: userEmail } = response.data;
-      localStorage.setItem('token', token);
-      setUser({ _id, name, email: userEmail });
-
-      return { success: true };
-    } catch (error) {
-      const message = error.response?.data?.message || 'Login failed';
-      setError(message);
-      return { success: false, message };
-    }
-  };
-
-  const register = async (name, email, password) => {
-    try {
-      setError(null);
-      const response = await authAPI.register({
-        name,
-        email,
-        password,
-        signup_platform: 'my_habit',
-        signup_way: 'email'
-      });
-      const { token, _id, name: userName, email: userEmail } = response.data;
-      localStorage.setItem('token', token);
-      setUser({ _id, name: userName, email: userEmail });
-
-      return { success: true };
-    } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed';
-      setError(message);
-      return { success: false, message };
-    }
-  };
-
   const logout = () => {
     localStorage.removeItem('token');
-    setUser(null);
+    // Don't setUser(null) - it triggers re-render and ProtectedRoute overrides the redirect
+    window.location.href = 'https://lackoff.com/login?platform=myhabits&logout=true';
   };
 
   const updateProfile = async (name, email) => {
@@ -105,8 +82,6 @@ export const AuthProvider = ({ children }) => {
     user,
     loading,
     error,
-    login,
-    register,
     logout,
     updateProfile,
     changePassword,

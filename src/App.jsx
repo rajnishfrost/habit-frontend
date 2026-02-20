@@ -127,13 +127,21 @@ function App() {
     }
   };
 
+  // Get the most recent note on or before the given date (notes carry forward)
+  const getNotesForDate = (notes, dateKey) => {
+    if (!notes) return '';
+    if (notes[dateKey]) return notes[dateKey];
+    const pastDates = Object.keys(notes).filter(d => d <= dateKey).sort();
+    return pastDates.length > 0 ? notes[pastDates[pastDates.length - 1]] : '';
+  };
+
   const handleEditHabit = (habitId) => {
     const habit = habits.find(h => h.id === habitId);
     const dateKey = getDateKey(selectedDate);
-    // Pass habit with date-specific notes
+    // Pass habit with carried-forward notes for this date
     const habitWithDateNotes = {
       ...habit,
-      notes: habit.notes?.[dateKey] || ''
+      notes: getNotesForDate(habit.notes, dateKey)
     };
     setEditingHabit(habitWithDateNotes);
     setShowEditModal(true);
