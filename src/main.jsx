@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { HelmetProvider } from 'react-helmet-async';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
@@ -29,12 +30,14 @@ function ProtectedRoute({ children }) {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
-      <ThemeProvider>
-        <ProtectedRoute>
-          <App />
-        </ProtectedRoute>
-      </ThemeProvider>
-    </AuthProvider>
+    <HelmetProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <ProtectedRoute>
+            <App />
+          </ProtectedRoute>
+        </ThemeProvider>
+      </AuthProvider>
+    </HelmetProvider>
   </StrictMode>
 );

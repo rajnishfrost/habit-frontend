@@ -18,7 +18,7 @@ function CalendarPicker({ selectedDate, onSelectDate, onClose }) {
   const { daysInMonth, startingDayOfWeek } = getDaysInMonth(currentMonth);
 
   const handleDateClick = (day) => {
-    const newDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
+    const newDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day, 12, 0, 0, 0);
     onSelectDate(newDate);
     onClose();
   };

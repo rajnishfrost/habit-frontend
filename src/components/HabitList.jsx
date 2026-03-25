@@ -3,6 +3,7 @@ import {
   closestCenter,
   KeyboardSensor,
   PointerSensor,
+  TouchSensor,
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
@@ -50,7 +51,10 @@ function SortableHabitItem({ habit, isCompleted, onToggle, onDelete, onEdit, isP
 
 function HabitList({ habits, selectedDate, onToggle, onDelete, onEdit, onReorder }) {
   const getDateKey = (date) => {
-    return date.toISOString().split('T')[0];
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   };
 
   const dateKey = getDateKey(selectedDate);
@@ -68,6 +72,12 @@ function HabitList({ habits, selectedDate, onToggle, onDelete, onEdit, onReorder
     useSensor(PointerSensor, {
       activationConstraint: {
         distance: 8,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 200,
+        tolerance: 5,
       },
     }),
     useSensor(KeyboardSensor, {

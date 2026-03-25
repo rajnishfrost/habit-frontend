@@ -64,6 +64,7 @@ function EditHabitModal({ habit, onClose, onEdit }) {
               placeholder="e.g., Morning Exercise"
               required
               autoFocus
+              maxLength="20"
             />
           </div>
           <div className="form-group">

@@ -72,6 +72,7 @@ function AddHabitModal({ onClose, onAdd }) {
               placeholder="e.g., Morning Exercise"
               required
               autoFocus
+              maxLength="20"
             />
           </div>
           <div className="form-group">

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useAuth } from './context/AuthContext';
 import { habitAPI } from './services/api';
 import './App.css';
@@ -54,7 +55,10 @@ function App() {
   };
 
   const getDateKey = (date) => {
-    return date.toISOString().split('T')[0];
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   };
 
   const toggleHabit = async (habitId) => {
@@ -294,6 +298,12 @@ function App() {
 
   return (
     <div className="app">
+      <Helmet>
+        <title>Habit Tracker - Build Better Habits Daily</title>
+        <meta name="description" content="Track your daily habits, view weekly progress, and achieve your goals. Free habit tracking app with analytics and insights." />
+        <link rel="canonical" href="https://myhabits.lackoff.com/" />
+        <meta property="og:url" content="https://myhabits.lackoff.com/" />
+      </Helmet>
       <div className="app-header-bar">
         <div className="user-info">
           <span className="user-greeting">Hi, {user?.name}!</span>

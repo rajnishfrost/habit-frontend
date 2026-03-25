@@ -43,7 +43,7 @@ function HistoryView({ habits, onClose }) {
     let currentDate = new Date(today);
 
     while (true) {
-      const dateKey = currentDate.toISOString().split('T')[0];
+      const dateKey = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(currentDate.getDate()).padStart(2, '0')}`;
       if (habit.completions[dateKey]) {
         streak++;
         currentDate.setDate(currentDate.getDate() - 1);

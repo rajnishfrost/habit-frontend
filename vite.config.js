@@ -5,15 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: '0.0.0.0',
     port: 3001,
-    hmr: {
-      protocol: 'wss',
-      host: undefined,
-    },
-  },
-  preview: {
-    host: '0.0.0.0',
-    port: 3001,
-  },
+    allowedHosts: ['myhabits.lackoff.com']
+  }
 })

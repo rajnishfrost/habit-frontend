@@ -606,6 +606,7 @@ textarea:-webkit-autofill:active {
   align-items: center;
   gap: 1rem;
   flex: 1;
+  min-width: 0;
   cursor: pointer;
 }
 
@@ -639,6 +640,9 @@ textarea:-webkit-autofill:active {
   font-size: 0.9rem;
   color: var(--text-primary);
   flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .habit-item.completed .habit-name {
@@ -1134,6 +1138,8 @@ textarea:-webkit-autofill:active {
   flex-direction: column;
   gap: 0.15rem;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 /* Habit Details Section */
@@ -1501,6 +1507,16 @@ textarea::placeholder {
   /* Habit item mobile optimization */
   .habit-item {
     padding: 0.5rem;
+  }
+
+  .habit-actions {
+    gap: 5px;
+  }
+
+  .habit-actions button {
+    min-width: unset;
+    min-height: unset;
+    padding: 0.2rem;
   }
 
   .habit-name {
