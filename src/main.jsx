@@ -5,8 +5,9 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
 import App from './App.jsx';
+import { envUrl } from './config/envUrl';
 
-const LOGIN_URL = 'https://lackoff.com/login?platform=myhabits';
+const LOGIN_URL = envUrl('https://lackoff.com/login?platform=myhabits');
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();

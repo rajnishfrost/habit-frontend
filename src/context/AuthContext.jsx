@@ -1,5 +1,6 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 import { authAPI } from '../services/api';
+import { envUrl } from '../config/envUrl';
 
 const AuthContext = createContext();
 
@@ -50,7 +51,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('token');
     // Don't setUser(null) - it triggers re-render and ProtectedRoute overrides the redirect
-    window.location.href = 'https://lackoff.com/login?platform=myhabits&logout=true';
+    window.location.href = envUrl('https://lackoff.com/login?platform=myhabits&logout=true');
   };
 
   const updateProfile = async (name, email) => {
