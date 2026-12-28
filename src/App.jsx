@@ -13,8 +13,8 @@ import Charts from './components/Charts';
 import Notes from './components/Notes';
 import ConfirmModal from './components/ConfirmModal';
 import ProfileMenu from './components/ProfileMenu';
-import ProfileModal from './components/ProfileModal';
-import ThemeSelector from './components/ThemeSelector';
+import SettingsPage from './components/SettingsPage';
+import { usePath } from './utils/route';
 
 function App() {
   const [habits, setHabits] = useState([]);
@@ -25,11 +25,10 @@ function App() {
   const [showWeeklyModal, setShowWeeklyModal] = useState(false);
   const [showChartsModal, setShowChartsModal] = useState(false);
   const [showNotesModal, setShowNotesModal] = useState(false);
-  const [showProfileModal, setShowProfileModal] = useState(false);
-  const [showThemeSelector, setShowThemeSelector] = useState(false);
   const [confirmModal, setConfirmModal] = useState(null);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
+  const path = usePath();
 
   // Load habits from backend when selected date changes
   useEffect(() => {
@@ -277,6 +276,8 @@ function App() {
     }
   };
 
+  if (path === '/settings') return <SettingsPage />;
+
   if (loading) {
     return (
       <div className="app loading-container">
@@ -285,16 +286,6 @@ function App() {
       </div>
     );
   }
-
-  const handleShowInstallPrompt = () => {
-    // Trigger the install prompt
-    if (window.resetInstallPrompt) {
-      window.resetInstallPrompt();
-    } else {
-      // Show manual instructions
-      alert('To install this app:\n\niPhone/iPad: Tap the Share button and select "Add to Home Screen"\n\nAndroid: Tap the menu (⋮) and select "Add to Home screen" or "Install app"');
-    }
-  };
 
   return (
     <div className="app">
@@ -308,11 +299,7 @@ function App() {
         <div className="user-info">
           <span className="user-greeting">Hi, {user?.name}!</span>
         </div>
-        <ProfileMenu
-          onShowProfile={() => setShowProfileModal(true)}
-          onShowInstallPrompt={handleShowInstallPrompt}
-          onShowThemes={() => setShowThemeSelector(true)}
-        />
+        <ProfileMenu />
       </div>
 
       <Header
@@ -433,17 +420,7 @@ function App() {
         />
       )}
 
-      {showProfileModal && (
-        <ProfileModal
-          onClose={() => setShowProfileModal(false)}
-        />
-      )}
 
-      {showThemeSelector && (
-        <ThemeSelector
-          onClose={() => setShowThemeSelector(false)}
-        />
-      )}
 
       {confirmModal && (
         <ConfirmModal

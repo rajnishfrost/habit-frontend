@@ -1,0 +1,87 @@
+.launcher {
+  position: relative;
+}
+
+.launcher__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.launcher__btn:hover,
+.launcher__btn[aria-expanded='true'] {
+  background: rgba(128, 128, 128, 0.18);
+  border: none;
+}
+
+.launcher__menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 300px;
+  padding: 12px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  z-index: 1001;
+}
+
+.launcher__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.launcher__app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.launcher__app:hover,
+.launcher__app:focus-visible {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.launcher__app span {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.launcher__app img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .launcher__menu {
+    position: fixed;
+    top: 64px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+  }
+}

@@ -6,6 +6,16 @@ import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
 import App from './App.jsx';
 import { envUrl } from './config/envUrl';
+import { startTracking } from './lib/track';
+
+// Keep the browser's install prompt so Settings > Add to Home Screen can show it.
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.__installPrompt = e;
+});
+
+// Page visits for Lackoff analytics (lackoff.com/admin).
+startTracking({ app: 'myhabits', getToken: () => localStorage.getItem('token') || '' });
 
 const LOGIN_URL = envUrl('https://lackoff.com/login?platform=myhabits');
 

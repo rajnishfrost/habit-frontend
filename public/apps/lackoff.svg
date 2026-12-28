@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="800px" height="800px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet">
+  <rect width="64" height="64" fill="#000000"/>
+  <!-- Square border -->
+  <rect x="4.5" y="4.5" width="55" height="55" fill="none" stroke="#ffffff" stroke-width="2.5" rx="2"/>
+  <!-- Mouth -->
+  <path d="M40 44H24c-1.504 0-1.504 4 0 4h16c1.504 0 1.504-4 0-4" fill="#ffffff"></path>
+  <!-- Left eye line -->
+  <path d="M27.128 28h-16c-1.504 0-1.504 4 0 4h16c1.504 0 1.504-4 0-4" fill="#ffffff"></path>
+  <!-- Right eye line -->
+  <path d="M52.872 28h-16c-1.504 0-1.504 4 0 4h16c1.504 0 1.504-4 0-4" fill="#ffffff"></path>
+</svg>
